@@ -6,7 +6,8 @@ day 2, embedded line by line exactly as returned and written to
 
 Design notes for the guard below (why it is shaped this way):
 
-* The stamped fragments are treated as evidence, not prose to edit.
+* The stamped fragments are treated as evidence, not prose to edit,
+  day 2 LANTERN line included.
   ``compose_entry`` only joins them with a single LF between lines;
   it never trims, re-wraps, punctuates, or otherwise rewrites a
   fragment.  Any "improvement" to wording would break the point of
@@ -67,7 +68,7 @@ def guard_entry(candidate: str) -> None:
     the fragment count, a lost day-1 stamp, a blank entry, or a
     length over the cap.
     """
-    assert len(FRAGMENTS) >= 2, "stamped fragments missing"
+    assert len(FRAGMENTS) == 3, "day-2 stamped fragments missing"
     assert all(fragment.strip() for fragment in FRAGMENTS), "blank stamped fragment"
     assert "\r" not in candidate, "stamped text must use LF line endings only"
     assert candidate.count("\n") == len(FRAGMENTS) - 1, "one line per stamped fragment"
