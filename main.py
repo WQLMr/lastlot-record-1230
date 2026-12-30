@@ -18,8 +18,14 @@ def compose_entry() -> str:
 
 def guard_entry(candidate: str) -> None:
     assert len(FRAGMENTS) >= 2, "stamped fragments missing"
+    assert all(fragment.strip() for fragment in FRAGMENTS), "blank stamped fragment"
+    assert "\r" not in candidate, "stamped text must use LF line endings only"
+    assert candidate.count("\n") == len(FRAGMENTS) - 1, "one line per stamped fragment"
+    assert any("Day 1" in fragment for fragment in FRAGMENTS), "day-1 stamp line missing"
     assert candidate.strip(), "entry must not be blank"
-    assert len(candidate) <= ENTRY_CHAR_CAP, "entry must fit the cap"
+    assert len(candidate) <= ENTRY_CHAR_CAP, (
+        f"entry is {len(candidate)} characters, cap is {ENTRY_CHAR_CAP}"
+    )
 
 
 def main() -> None:
@@ -29,7 +35,8 @@ def main() -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(entry + "\n", encoding="utf-8")
     print(entry)
-    print(f"characters: {len(entry)}")
+    print(f"characters: {len(entry)}/{ENTRY_CHAR_CAP}")
+    print(f"stamped lines: {len(FRAGMENTS)}")
 
 
 if __name__ == "__main__":
